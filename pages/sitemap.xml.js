@@ -1,12 +1,12 @@
 import fs from 'fs';
 import path from 'path';
 
-const EXTERNAL_DATA_URL = 'https://wilsonquispe.vercel.app';
+const EXTERNAL_DATA_URL = 'https://vercel.app';
+const SITEMAP_XMLNS = 'http://' + 'www.sitemaps.org' + '/schemas/sitemap/0.9';
 
 function generateSiteMap(slugs) {
   return `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://sitemaps.org">
-  <!-- Páginas estáticas -->
+<urlset xmlns="${SITEMAP_XMLNS}">
   <url>
     <loc>${EXTERNAL_DATA_URL}</loc>
   </url>
@@ -19,15 +19,13 @@ function generateSiteMap(slugs) {
   <url>
     <loc>${EXTERNAL_DATA_URL}/notas</loc>
   </url>
-
-  <!-- Artículos de _posts/ -->
   ${slugs
-    .map((slug) => {
-      return `
+    .map(
+      (slug) => `
   <url>
-    <loc>${`${EXTERNAL_DATA_URL}/posts/${slug}`}</loc>
-  </url>`;
-    })
+    <loc>${EXTERNAL_DATA_URL}/posts/${slug}</loc>
+  </url>`
+    )
     .join('')}
 </urlset>`;
 }
@@ -52,4 +50,3 @@ export async function getServerSideProps({ res }) {
 }
 
 export default function SiteMap() {}
-

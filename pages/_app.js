@@ -34,6 +34,10 @@ i18n.use(LanguageDetector).init({
 function MyApp({ Component, pageProps }) {
   return (
     <>
+      <meta
+        name="google-site-verification"
+        content="vPdx9KXCtMO4KELrPBTFgP090NvHW2AND6usgXD3Ot4"
+      />
       {/* Microsoft Clarity */}
       <Script id="clarity-script" strategy="afterInteractive">
         {`

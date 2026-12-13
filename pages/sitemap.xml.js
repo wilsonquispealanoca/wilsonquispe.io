@@ -1,7 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 
-const EXTERNAL_DATA_URL = 'https://vercel.app';
+const EXTERNAL_DATA_URL = 'https://wilsonquispe.vercel.app';
 const SITEMAP_XMLNS = 'http://' + 'www.sitemaps.org' + '/schemas/sitemap/0.9';
 
 function generateSiteMap(slugs) {

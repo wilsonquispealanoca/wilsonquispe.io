@@ -8,21 +8,23 @@ import Meta from "../components/molecules/meta";
 import BookIntroPopup from "../components/atoms/bookIntroPopup";
 import StickyBookBanner from "../components/atoms/stickyBookBanner";
 
+import esTranslations from "../public/locales/es.json";
+
 import { getAllPosts } from "../lib/api";
 import Link from "next/link";
 
 export default function Home({ allPosts }) {
-  const filteredPosts = allPosts
-    .filter((post) => post.tags !== "historia" && post.tags !== "notas")
-    .slice(0, 3);
+    const filteredPosts = allPosts
+        .filter((post) => post.tags !== "historia" && post.tags !== "notas")
+        .slice(0, 3);
 
-  return (
-    <Layout>
+    return (
+        <Layout>
       <Meta
         title="Inicio | Wilson Quispe"
-        description="Notas, pensamientos y anecdotas, cultivados en el Jardin digital de Wilson Quispe."
+        description="Notas, pensamientos y anécdotas, cultivadas en el Jardín digital de Wilson Quispe."
         ogImage="https://i.ibb.co/s16J4Ts/Meta-image.png"
-        url="https://wilsonquispe-io.vercel.app/"
+        url="https://wilsonquispe.vercel.app/"
         fbAppID="115713950293427"
         twitter="@soywill_quispe"
       />
@@ -39,10 +41,10 @@ export default function Home({ allPosts }) {
         </div>
       </Container>
     </Layout>
-  );
+    );
 }
 
-export async function getStaticProps() {
+export async function getStaticProps({ locale }) {
   const allPosts = getAllPosts(["title", "slug", "date", "tags", "clase"]);
   const colors = [
     {
@@ -59,6 +61,6 @@ export async function getStaticProps() {
     },
   ];
   return {
-    props: { allPosts, colors },
+    props: { allPosts, colors, translations: esTranslations },
   };
 }

@@ -5,33 +5,31 @@ const EXTERNAL_DATA_URL = 'https://wilsonquispe.vercel.app';
 
 function generateSiteMap(slugs) {
   return `<?xml version="1.0" encoding="UTF-8"?>
-   <urlset xmlns="http://sitemaps.org">
-     <!-- Páginas estáticas -->
-     <url>
-       <loc>${EXTERNAL_DATA_URL}</loc>
-     </url>
-     <url>
-       <loc>${EXTERNAL_DATA_URL}/blog</loc>
-     </url>
-     <url>
-       <loc>${EXTERNAL_DATA_URL}/historias</loc>
-     </url>
-     <url>
-       <loc>${EXTERNAL_DATA_URL}/notas</loc>
-     </url>
+<urlset xmlns="http://sitemaps.org">
+  <!-- Páginas estáticas -->
+  <url>
+    <loc>${EXTERNAL_DATA_URL}</loc>
+  </url>
+  <url>
+    <loc>${EXTERNAL_DATA_URL}/blog</loc>
+  </url>
+  <url>
+    <loc>${EXTERNAL_DATA_URL}/historias</loc>
+  </url>
+  <url>
+    <loc>${EXTERNAL_DATA_URL}/notas</loc>
+  </url>
 
-     <!-- Artículos de _posts/ -->
-     ${slugs
-       .map((slug) => {
-         return `
-       <url>
-           <loc>${`${EXTERNAL_DATA_URL}/posts/${slug}`}</loc>
-       </url>
-     `;
-       })
-       .join('')}
-   </urlset>
- `;
+  <!-- Artículos de _posts/ -->
+  ${slugs
+    .map((slug) => {
+      return `
+  <url>
+    <loc>${`${EXTERNAL_DATA_URL}/posts/${slug}`}</loc>
+  </url>`;
+    })
+    .join('')}
+</urlset>`;
 }
 
 export async function getServerSideProps({ res }) {
@@ -54,3 +52,4 @@ export async function getServerSideProps({ res }) {
 }
 
 export default function SiteMap() {}
+

@@ -1,7 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 
-const EXTERNAL_DATA_URL = 'https://vercel.app';
+const EXTERNAL_DATA_URL = 'https://wilsonquispe.vercel.app';
 
 function generateSiteMap(slugs) {
   return `<?xml version="1.0" encoding="UTF-8"?>
